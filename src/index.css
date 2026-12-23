@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #1f3fa6;
+  --color-navy: #0f1b3d;
+  --color-gold: #c99a2e;
+  --color-cream: #fbf7ec;
+  --font-display: "Spectral", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-cream font-sans text-navy;
+}
+
+h1, h2, h3 {
+  @apply font-display;
+}
