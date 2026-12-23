@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private family records and settings
+*.pdf
+*.docx
+import/
+backups/
+.env*
+!.env.example
