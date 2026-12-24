@@ -6,12 +6,13 @@
   --color-gold: #b38b36;
   --color-cream: #f7f3e8;
   --color-forest: #234d3c;
+  --color-ink: #243447;
   --font-display: "Spectral", Georgia, serif;
   --font-sans: "Source Sans 3", system-ui, sans-serif;
 }
 
 body {
-  @apply bg-cream font-sans text-navy;
+  @apply bg-cream font-sans text-ink;
 }
 
 h1, h2, h3 {

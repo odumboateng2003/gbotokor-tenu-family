@@ -60,7 +60,7 @@ export default function Login() {
       >
         <label className="block">
           Email
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} autoComplete="off" />
         </label>
         
 <PasswordInput label="Password" value={password} onChange={setPassword} />

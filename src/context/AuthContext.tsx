@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import type { User } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "../lib/firebase";
@@ -38,6 +38,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       stopAuth();
     };
   }, []);
+
+useEffect(() => {
+  if (!state.user) return;
+  let timer = 0;
+  const restart = () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => signOut(auth), 10 * 60 * 1000);
+  };
+  const events = ["click", "keydown", "mousemove", "touchstart", "scroll"];
+  events.forEach((e) => window.addEventListener(e, restart));
+  restart();
+  return () => {
+    clearTimeout(timer);
+    events.forEach((e) => window.removeEventListener(e, restart));
+  };
+}, [state.user]);
 
   return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>;
 }

@@ -14,6 +14,7 @@ export default function PasswordInput({ label, value, onChange }: Props) {
           id={id}
           type={show ? "text" : "password"}
           required
+          autoComplete="new-password"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="w-full rounded-lg border border-royal bg-white p-3 pr-12"
