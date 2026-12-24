@@ -3,7 +3,7 @@ import { ArrowRight, Lock, TreeDeciduous, Users } from "lucide-react";
 import { branches } from "../data/foundation";
 
 // To use a real family photo, put it in public and write "/family.jpg" here.
-const photo = "";
+const photo = "/family.png";
 
 const stats = ["Family members", "Family branches", "Recorded generations", "Living", "Deceased"];
 const button = "flex items-center gap-2 rounded-lg border-2 border-gold px-5 py-3 font-semibold";
@@ -26,7 +26,10 @@ export default function Home() {
             </div>
           </div>
           {photo ? (
-            <img src={photo} alt="The Gbotokor Tenu family" className="w-full rounded-2xl object-cover" />
+        <figure>
+  <img src={photo} alt="Illustration of a family" className="w-full rounded-2xl border-4 border-gold" />
+  <figcaption className="mt-1 text-right text-sm">Illustration</figcaption>
+</figure>
           ) : (
             <img src="/brand/logo-transparent.svg" alt="" className="mx-auto w-64 lg:w-96" />
           )}
