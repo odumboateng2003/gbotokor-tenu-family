@@ -75,9 +75,9 @@ export default function Dashboard() {
           <h2 className="mb-4 text-xl font-bold">Life status</h2>
           <PieChart
             slices={[
-              { label: "Living", value: stats.living, color: "#1f3fa6" },
-              { label: "Deceased", value: stats.deceased, color: "#0f1b3d" },
-              { label: "Unknown", value: stats.total - stats.living - stats.deceased, color: "#c99a2e" },
+              { label: "Living", value: stats.living, color: "#234d3c" },
+              { label: "Deceased", value: stats.deceased, color: "#102a43" },
+              { label: "Unknown", value: stats.total - stats.living - stats.deceased, color: "#b38b36" },
             ]}
           />
         </section>

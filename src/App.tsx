@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ComingSoon from "./pages/ComingSoon";
 import DashboardLayout from "./components/DashboardLayout";
+import Logo from "./components/Logo"; 
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="*" element={<ComingSoon />} />
       </Routes>
       <footer className="bg-navy px-4 py-6 text-center text-white mt-auto">
+        <Logo size="mx-auto mb-2 h-16 w-16" />
         Gbotokor Tenu Family Generation Foundation, Kodzi
       </footer>
     </div>

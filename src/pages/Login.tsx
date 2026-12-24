@@ -7,6 +7,8 @@ import { useAuth } from "../context/AuthContext";
 
 import PasswordInput from "../components/PasswordInput";
 
+import Logo from "../components/Logo";
+
 const input = "mt-1 w-full rounded-lg border border-royal bg-white p-3";
 
 export default function Login() {
@@ -47,6 +49,7 @@ export default function Login() {
 
   return (
     <main className="mx-auto max-w-md px-4 py-12">
+      <Logo size="mx-auto h-24 w-24" />
       <h1 className="text-3xl font-bold">Admin Login</h1>
       <form
         className="mt-6 space-y-4"

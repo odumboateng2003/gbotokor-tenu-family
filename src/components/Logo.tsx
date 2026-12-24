@@ -1,8 +1,3 @@
-// Placeholder until the official family logo is uploaded.
-export default function Logo() {
-  return (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-gold bg-royal font-display font-bold text-white">
-      GT
-    </span>
-  );
+export default function Logo({ size = "h-12 w-12" }: { size?: string }) {
+  return <img src="/brand/emblem.svg" alt="Gbotokor Tenu emblem" className={`${size} shrink-0`} />;
 }
