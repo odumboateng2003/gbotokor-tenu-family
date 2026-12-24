@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import Logo from "./Logo";
 
 const links = [
@@ -14,6 +15,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { profile } = useAuth();
 
   return (
     <header className="border-b-4 border-gold bg-white">
@@ -33,19 +35,22 @@ export default function Navbar() {
           {open ? "Close" : "Menu"}
         </button>
         <ul className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 lg:flex lg:w-auto lg:flex-row`}>
-          {links.map(([label, path]) => (
-            <li key={path}>
-              <NavLink
-                to={path}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-lg px-3 py-2 ${isActive ? "bg-royal text-white" : "hover:bg-cream"}`
-                }
-              >
-                {label}
-              </NavLink>
-            </li>
-          ))}
+          {links.map(([label, path]) => {
+            const loggedIn = path === "/login" && profile;
+            return (
+              <li key={path}>
+                <NavLink
+                  to={loggedIn ? "/dashboard" : path}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    `block rounded-lg px-3 py-2 ${isActive ? "bg-royal text-white" : "hover:bg-cream"}`
+                  }
+                >
+                  {loggedIn ? "Dashboard" : label}
+                </NavLink>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>
