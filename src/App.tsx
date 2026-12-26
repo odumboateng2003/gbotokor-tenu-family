@@ -8,6 +8,9 @@ import ComingSoon from "./pages/ComingSoon";
 import DashboardLayout from "./components/DashboardLayout";
 import Logo from "./components/Logo"; 
 import Settings from "./pages/Settings";
+import AddMember from "./pages/AddMember";
+import Members from "./pages/Members";
+
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -17,6 +20,8 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
         <Route path="settings" element={<Settings />} />
+        <Route path="add-member" element={<AddMember />} />
+<Route path="members" element={<Members />} />
   <Route index element={<Dashboard />} />
   <Route path="*" element={<ComingSoon />} />
 </Route>
