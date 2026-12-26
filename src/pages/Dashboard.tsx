@@ -72,7 +72,7 @@ export default function Dashboard() {
   }, []);
 
   if (error) return <p className="p-8">Could not load the figures. Check your connection and Firestore rules.</p>;
- if (!stats || !people) return <p className="p-8">Loading...</p>;
+  if (!stats || !people) return <p className="p-8">Loading...</p>;
 
   const totals = [
     ["Total members", stats.total],
@@ -81,10 +81,10 @@ export default function Dashboard() {
     ["Living", stats.living],
     ["Deceased", stats.deceased],
     ["Male", people.male],
-["Female", people.female],
-["Children", people.children],
-["Adults", people.adults],
-["Older people", people.older],
+    ["Female", people.female],
+    ["Children", people.children],
+    ["Adults", people.adults],
+    ["Older people", people.older],
   ];
   const largest = Math.max(1, ...stats.perBranch);
 
@@ -104,41 +104,39 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
-        <section className={card}>
-          <h2 className="mb-4 text-xl font-bold">Life status</h2>
-          <PieChart title="Life status" slices={[
-  { label: "Living", value: stats.living, color: "#234d3c" },
-  { label: "Deceased", value: stats.deceased, color: "#102a43" },
-  { label: "Unknown", value: stats.total - stats.living - stats.deceased, color: "#b38b36" },
-]} />
-<PieChart title="Male and female" slices={[
-  { label: "Male", value: people.male, color: "#102a43" },
-  { label: "Female", value: people.female, color: "#b38b36" },
-  { label: "Not recorded", value: stats.total - people.male - people.female, color: "#cbd5e1" },
-]} />
-<PieChart title="Age groups" slices={[
-  { label: "Children", value: people.children, color: "#234d3c" },
-  { label: "Adults", value: people.adults, color: "#102a43" },
-  { label: "Older people", value: people.older, color: "#b38b36" },
-  { label: "Not recorded", value: stats.total - stats.deceased - people.children - people.adults - people.older, color: "#cbd5e1" },
-]} />
-
-        <section className={card}>
-          <h2 className="mb-4 text-xl font-bold">Members per branch</h2>
-          {branches.map((name, i) => (
-            <div key={name} className="mb-2">
-              <div className="flex justify-between">
-                <span>{name}</span>
-                <span>{stats.perBranch[i]}</span>
-              </div>
-              <div className="h-2 rounded bg-cream">
-                <div className="h-2 rounded bg-royal" style={{ width: `${(stats.perBranch[i] / largest) * 100}%` }} />
-              </div>
-            </div>
-          ))}
-        </section>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <PieChart title="Life status" slices={[
+          { label: "Living", value: stats.living, color: "#234d3c" },
+          { label: "Deceased", value: stats.deceased, color: "#102a43" },
+          { label: "Unknown", value: stats.total - stats.living - stats.deceased, color: "#b38b36" },
+        ]} />
+        <PieChart title="Male and female" slices={[
+          { label: "Male", value: people.male, color: "#102a43" },
+          { label: "Female", value: people.female, color: "#b38b36" },
+          { label: "Not recorded", value: stats.total - people.male - people.female, color: "#cbd5e1" },
+        ]} />
+        <PieChart title="Age groups" slices={[
+          { label: "Children", value: people.children, color: "#234d3c" },
+          { label: "Adults", value: people.adults, color: "#102a43" },
+          { label: "Older people", value: people.older, color: "#b38b36" },
+          { label: "Not recorded", value: stats.total - stats.deceased - people.children - people.adults - people.older, color: "#cbd5e1" },
+        ]} />
       </div>
+
+      <section className={card}>
+        <h2 className="mb-4 text-xl font-bold">Members per branch</h2>
+        {branches.map((name, i) => (
+          <div key={name} className="mb-2">
+            <div className="flex justify-between">
+              <span>{name}</span>
+              <span>{stats.perBranch[i]}</span>
+            </div>
+            <div className="h-2 rounded bg-cream">
+              <div className="h-2 rounded bg-royal" style={{ width: `${(stats.perBranch[i] / largest) * 100}%` }} />
+            </div>
+          </div>
+        ))}
+      </section>
 
       <section className={card}>
         <h2 className="mb-2 text-xl font-bold">Recently added</h2>
