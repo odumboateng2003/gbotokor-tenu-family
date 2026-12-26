@@ -14,6 +14,33 @@ async function count(...filters: QueryConstraint[]) {
   return snap.data().count;
 }
 
+function ageFrom(dob: string) {
+  const born = new Date(dob);
+  const now = new Date();
+  const before = now.getMonth() < born.getMonth() || (now.getMonth() === born.getMonth() && now.getDate() < born.getDate());
+  return now.getFullYear() - born.getFullYear() - (before ? 1 : 0);
+}
+
+async function loadPeople() {
+  const [male, female, secret, dead] = await Promise.all([
+    count(where("gender", "==", "Male")),
+    count(where("gender", "==", "Female")),
+    getDocs(collection(db, "memberPrivate")),
+    getDocs(query(members, where("lifeStatus", "==", "Deceased"))),
+  ]);
+  const deceasedIds = new Set(dead.docs.map((d) => d.id));
+  const ages = secret.docs
+    .filter((d) => d.data().dateOfBirth && !deceasedIds.has(d.id))
+    .map((d) => ageFrom(d.data().dateOfBirth));
+  return {
+    male,
+    female,
+    children: ages.filter((a) => a < 18).length,
+    adults: ages.filter((a) => a >= 18 && a < 60).length,
+    older: ages.filter((a) => a >= 60).length,
+  };
+}
+
 async function loadStats() {
   const [total, living, deceased, perBranch, top, recent] = await Promise.all([
     count(),
@@ -36,14 +63,16 @@ async function loadStats() {
 export default function Dashboard() {
   const { profile } = useAuth();
   const [stats, setStats] = useState<Awaited<ReturnType<typeof loadStats>> | null>(null);
+  const [people, setPeople] = useState<Awaited<ReturnType<typeof loadPeople>> | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     loadStats().then(setStats).catch(() => setError(true));
+    loadPeople().then(setPeople).catch(() => setError(true));
   }, []);
 
   if (error) return <p className="p-8">Could not load the figures. Check your connection and Firestore rules.</p>;
-  if (!stats) return <p className="p-8">Loading...</p>;
+ if (!stats || !people) return <p className="p-8">Loading...</p>;
 
   const totals = [
     ["Total members", stats.total],
@@ -51,6 +80,11 @@ export default function Dashboard() {
     ["Generations", stats.generations],
     ["Living", stats.living],
     ["Deceased", stats.deceased],
+    ["Male", people.male],
+["Female", people.female],
+["Children", people.children],
+["Adults", people.adults],
+["Older people", people.older],
   ];
   const largest = Math.max(1, ...stats.perBranch);
 
@@ -73,14 +107,22 @@ export default function Dashboard() {
       <div className="grid gap-4 xl:grid-cols-2">
         <section className={card}>
           <h2 className="mb-4 text-xl font-bold">Life status</h2>
-          <PieChart
-            slices={[
-              { label: "Living", value: stats.living, color: "#234d3c" },
-              { label: "Deceased", value: stats.deceased, color: "#102a43" },
-              { label: "Unknown", value: stats.total - stats.living - stats.deceased, color: "#b38b36" },
-            ]}
-          />
-        </section>
+          <PieChart title="Life status" slices={[
+  { label: "Living", value: stats.living, color: "#234d3c" },
+  { label: "Deceased", value: stats.deceased, color: "#102a43" },
+  { label: "Unknown", value: stats.total - stats.living - stats.deceased, color: "#b38b36" },
+]} />
+<PieChart title="Male and female" slices={[
+  { label: "Male", value: people.male, color: "#102a43" },
+  { label: "Female", value: people.female, color: "#b38b36" },
+  { label: "Not recorded", value: stats.total - people.male - people.female, color: "#cbd5e1" },
+]} />
+<PieChart title="Age groups" slices={[
+  { label: "Children", value: people.children, color: "#234d3c" },
+  { label: "Adults", value: people.adults, color: "#102a43" },
+  { label: "Older people", value: people.older, color: "#b38b36" },
+  { label: "Not recorded", value: stats.total - stats.deceased - people.children - people.adults - people.older, color: "#cbd5e1" },
+]} />
 
         <section className={card}>
           <h2 className="mb-4 text-xl font-bold">Members per branch</h2>

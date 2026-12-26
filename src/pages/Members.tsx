@@ -3,12 +3,15 @@ import { collection, getDocs } from "firebase/firestore";
 import type { DocumentData } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { branches } from "../data/foundation";
+import EditMember from "../components/EditMember";
 
 export default function Members() {
   const [rows, setRows] = useState<DocumentData[] | null>(null);
   const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
   const [branch, setBranch] = useState("");
+  const [editing, setEditing] = useState("");
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     Promise.all([getDocs(collection(db, "familyMembers")), getDocs(collection(db, "memberPrivate"))])
@@ -16,8 +19,8 @@ export default function Members() {
         const extra = new Map(secret.docs.map((d) => [d.id, d.data()]));
         setRows(members.docs.map((d) => ({ ...d.data(), ...extra.get(d.id), id: d.id })));
       })
-      .catch(() => setError(true));
-  }, []);
+            .catch(() => setError(true));
+  }, [version]);
 
   if (error) return <p className="p-8">Could not load members.</p>;
   if (!rows) return <p className="p-8">Loading...</p>;
@@ -44,6 +47,18 @@ export default function Members() {
             <p className="font-bold">{m.fullName}</p>
             <p>Generation {m.generationLevel}, {branches[m.branchId - 1] ?? "Founders"}, {m.lifeStatus}</p>
             {(m.phone || m.dateOfBirth) && <p>{m.phone} {m.dateOfBirth && `Born ${m.dateOfBirth}`}</p>}
+            {editing === m.id ? (
+  <EditMember
+    member={m}
+    lockBranch={rows.some((x) => x.parentId === m.id) || rows.some((x) => x.id === m.parentId && x.branchId > 0)}
+    onDone={() => {
+      setEditing("");
+      setVersion(version + 1);
+    }}
+  />
+) : (
+  <button onClick={() => setEditing(m.id)} className="mt-1 font-semibold underline">Edit</button>
+)}
           </li>
         ))}
       </ul>
