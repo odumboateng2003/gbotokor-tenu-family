@@ -4,9 +4,7 @@ import { FirebaseError } from "firebase/app";
 import { sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "../lib/firebase";
 import { useAuth } from "../context/AuthContext";
-
 import PasswordInput from "../components/PasswordInput";
-
 import Logo from "../components/Logo";
 
 const input = "mt-1 w-full rounded-lg border border-royal bg-white p-3";
@@ -48,40 +46,48 @@ export default function Login() {
     );
 
   return (
-    <main className="mx-auto max-w-md px-4 py-12">
-      <Logo size="mx-auto h-24 w-24" />
-      <h1 className="text-3xl font-bold">Admin Login</h1>
-      <form
-        className="mt-6 space-y-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          run(() => signInWithEmailAndPassword(auth, email, password));
-        }}
-      >
-        <label className="block">
-          Email
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} autoComplete="off" />
-        </label>
-        
-<PasswordInput label="Password" value={password} onChange={setPassword} />
-
-        <button disabled={busy} className="w-full rounded-lg bg-royal p-3 font-semibold text-white disabled:opacity-60">
-          {busy ? "Please wait..." : "Log in"}
-        </button>
-      </form>
-      <button
-        disabled={busy}
-        onClick={() =>
-          email
-            ? run(() => sendPasswordResetEmail(auth, email), "If that account exists, a reset link has been sent.")
-            : setMessage("Type your email first.")
-        }
-        className="mt-4 text-royal underline"
-      >
-        Forgot password?
-      </button>
-      <p role="status" className="mt-3">{message}</p>
-      <Link to="/" className="mt-4 inline-block underline">Back to Home</Link>
+    <main className="mx-auto grid w-full max-w-6xl flex-1 items-stretch px-4 py-10 text-lg lg:grid-cols-2">
+      <div className="hidden flex-col items-center justify-center rounded-l-2xl bg-navy p-10 text-center text-white lg:flex">
+        <img src="/brand/emblem.svg" alt="" className="w-72" />
+        <p className="mt-6 font-display text-3xl">Preserving our family heritage</p>
+      </div>
+      <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-12 lg:rounded-l-none">
+        <Logo size="mx-auto h-24 w-24 lg:hidden" />
+        <h1 className="text-3xl font-bold">Admin Login</h1>
+        <form
+          className="mt-6 space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            run(() => signInWithEmailAndPassword(auth, email, password));
+          }}
+        >
+          <label className="block">
+            Email
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} autoComplete="off" />
+          </label>
+          <PasswordInput label="Password" value={password} onChange={setPassword} />
+          <button disabled={busy} className="w-full rounded-lg bg-royal p-3 font-semibold text-white disabled:opacity-60">
+            {busy ? "Please wait..." : "Log in"}
+          </button>
+                </form>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <button
+            disabled={busy}
+            onClick={() =>
+              email
+                ? run(() => sendPasswordResetEmail(auth, email), "If that account exists, a reset link has been sent.")
+                : setMessage("Type your email first.")
+            }
+            className="rounded-lg bg-gold p-3 font-semibold text-navy disabled:opacity-60"
+          >
+            Forgot password?
+          </button>
+          <Link to="/" className="rounded-lg bg-forest p-3 text-center font-semibold text-white">
+            Back to Home
+          </Link>
+        </div>
+        <p role="status" className="mt-3">{message}</p>
+      </div>
     </main>
   );
 }

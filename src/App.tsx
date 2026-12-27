@@ -10,8 +10,9 @@ import Logo from "./components/Logo";
 import Settings from "./pages/Settings";
 import AddMember from "./pages/AddMember";
 import Members from "./pages/Members";
-
+import { usePresence } from "./lib/presence";
 export default function App() {
+  usePresence();
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

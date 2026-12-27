@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { signOut } from "firebase/auth";
-import { auth } from "../lib/firebase";
 import { useAuth } from "../context/AuthContext";
 import Logo from "./Logo";
+import { logout } from "../lib/presence";
 
 const items = [
   ["Dashboard", ""],
@@ -48,7 +47,7 @@ export default function DashboardLayout() {
             {label}
           </NavLink>
         ))}
-        <button onClick={() => signOut(auth)} className="mt-4 w-full rounded-lg border border-gold px-3 py-2">Log out</button>
+        <button onClick={logout}className="mt-4 w-full rounded-lg border border-gold px-3 py-2">Log out</button>
       </aside>
       <div className="min-w-0 flex-1">
         <Outlet />

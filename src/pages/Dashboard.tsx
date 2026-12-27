@@ -5,7 +5,7 @@ import { db } from "../lib/firebase";
 import { useAuth } from "../context/AuthContext";
 import { branches } from "../data/foundation";
 import PieChart from "../components/PieChart";
-
+import AdminActivity from "../components/AdminActivity";
 const members = collection(db, "familyMembers");
 const card = "rounded-xl bg-white p-5 shadow-sm";
 
@@ -147,6 +147,7 @@ export default function Dashboard() {
           ))}
         </ul>
       </section>
+      {profile?.role === "superAdmin" && <AdminActivity />}
     </main>
   );
 }

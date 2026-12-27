@@ -4,6 +4,7 @@ import type { DocumentData } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { branches } from "../data/foundation";
 import EditMember from "../components/EditMember";
+import { Link } from "react-router-dom";
 
 export default function Members() {
   const [rows, setRows] = useState<DocumentData[] | null>(null);
@@ -59,6 +60,7 @@ export default function Members() {
 ) : (
   <button onClick={() => setEditing(m.id)} className="mt-1 font-semibold underline">Edit</button>
 )}
+<Link to={`/dashboard/add-member?parent=${m.id}`} className="ml-4 font-semibold underline">Add Descendant</Link>
           </li>
         ))}
       </ul>

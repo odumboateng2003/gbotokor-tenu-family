@@ -3,6 +3,7 @@ import { collection, doc, getDocs, serverTimestamp, writeBatch } from "firebase/
 import { db } from "../lib/firebase";
 import { useAuth } from "../context/AuthContext";
 import { branches } from "../data/foundation";
+import { useSearchParams } from "react-router-dom";
 
 type Member = { id: string; fullName: string; generationLevel: number; branchId: number; parentId: string };
 
@@ -13,7 +14,8 @@ export default function AddMember() {
   const { user, profile } = useAuth();
   const [members, setMembers] = useState<Member[] | null>(null);
   const [form, setForm] = useState(empty);
-  const [parentId, setParentId] = useState("");
+  const [params] = useSearchParams();
+const [parentId, setParentId] = useState(params.get("parent") ?? "");
   const [branch, setBranch] = useState(0);
   const [find, setFind] = useState("");
   const [busy, setBusy] = useState(false);
@@ -77,7 +79,8 @@ export default function AddMember() {
   }
 
   return (
-    <main className="max-w-xl space-y-4 p-4 lg:p-8">
+  <main className="grid gap-6 p-4 lg:p-8 xl:grid-cols-3">
+<div className="grid content-start gap-4 md:grid-cols-2 xl:col-span-2 [&>h1]:col-span-full">
       <h1 className="text-3xl font-bold">Add Family Member</h1>
       <label className="block">Full name
         <input className={field} maxLength={100} value={form.fullName} onChange={(e) => set("fullName", e.target.value)} />
@@ -125,6 +128,18 @@ export default function AddMember() {
         {busy ? "Saving..." : "Save member"}
       </button>
       <p role="status">{message}</p>
-    </main>
+    </div>
+<aside className="rounded-2xl bg-navy p-8 text-center text-white">
+  <img src="/brand/emblem.svg" alt="" className="mx-auto w-40" />
+  <p className="mt-6 font-display text-xl">{parent ? parent.fullName : "Choose a parent"}</p>
+  <div className="mx-auto my-2 h-8 w-0.5 bg-gold" />
+  <p className="rounded border border-gold p-3">{form.fullName || "New member"}</p>
+  {parent && (
+    <p className="mt-4 text-sm">
+      Already recorded: {members.filter((m) => m.parentId === parent.id).map((m) => m.fullName).join(", ") || "none"}
+    </p>
+  )}
+</aside>
+</main>
   );
 }
