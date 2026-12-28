@@ -15,6 +15,7 @@ const items = [
   ["Activity History", "activity"],
   ["Export Documents", "export"],
   ["My Profile", "profile"],
+  ["Help and Guide", "help"],
 ];
 
 const superItems = [

@@ -23,7 +23,7 @@ const [parentId, setParentId] = useState(params.get("parent") ?? "");
 
   const load = () =>
     getDocs(collection(db, "familyMembers"))
-      .then((s) => setMembers(s.docs.map((d) => ({ ...d.data(), id: d.id }) as Member)))
+      .then((s) => setMembers(s.docs.filter((d) => !d.data().archived).map((d) => ({ ...d.data(), id: d.id }) as Member)))
       .catch(() => setMessage("Could not load members. Check the rules."));
   useEffect(() => {
     load();

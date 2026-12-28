@@ -26,9 +26,9 @@ async function loadPeople() {
     count(where("gender", "==", "Male")),
     count(where("gender", "==", "Female")),
     getDocs(collection(db, "memberPrivate")),
-    getDocs(query(members, where("lifeStatus", "==", "Deceased"))),
+    getDocs(members),
   ]);
-  const deceasedIds = new Set(dead.docs.map((d) => d.id));
+  const deceasedIds = new Set(dead.docs.filter((d) => d.data().archived || d.data().lifeStatus === "Deceased").map((d) => d.id));
   const ages = secret.docs
     .filter((d) => d.data().dateOfBirth && !deceasedIds.has(d.id))
     .map((d) => ageFrom(d.data().dateOfBirth));
@@ -56,7 +56,7 @@ async function loadStats() {
     deceased,
     perBranch,
     generations: (top.docs[0]?.data().generationLevel as number) ?? 0,
-    recent: recent.docs.map((d) => ({ id: d.id, name: d.data().fullName as string })),
+    recent: recent.docs.filter((d) => !d.data().archived).map((d) => ({ id: d.id, name: d.data().fullName as string })),
   };
 }
 

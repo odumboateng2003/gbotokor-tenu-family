@@ -11,6 +11,8 @@ import Settings from "./pages/Settings";
 import AddMember from "./pages/AddMember";
 import Members from "./pages/Members";
 import { usePresence } from "./lib/presence";
+import Help from "./pages/Help";
+
 export default function App() {
   usePresence();
   return (
@@ -23,6 +25,7 @@ export default function App() {
         <Route path="settings" element={<Settings />} />
         <Route path="add-member" element={<AddMember />} />
 <Route path="members" element={<Members />} />
+<Route path="help" element={<Help />} />
   <Route index element={<Dashboard />} />
   <Route path="*" element={<ComingSoon />} />
 </Route>
