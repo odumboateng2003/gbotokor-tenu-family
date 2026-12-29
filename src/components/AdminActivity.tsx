@@ -6,6 +6,9 @@ import { db } from "../lib/firebase";
 export default function AdminActivity() {
   const [admins, setAdmins] = useState<DocumentData[]>([]);
   const [now, setNow] = useState(() => Date.now());
+  const [search, setSearch] = useState("");
+
+
 
   useEffect(() => {
     const stop = onSnapshot(collection(db, "users"), (s) => setAdmins(s.docs.map((d) => ({ ...d.data(), id: d.id }))));
@@ -19,8 +22,9 @@ export default function AdminActivity() {
   return (
     <section className="rounded-xl bg-white p-5 shadow-sm">
       <h2 className="mb-2 text-xl font-bold">Admin logins</h2>
+      <input type="search" aria-label="Search admins" placeholder="Search admins" value={search} onChange={(e) => setSearch(e.target.value)} className="mb-3 w-full rounded-lg border border-royal p-2" />
       <ul className="space-y-2">
-        {admins.map((a) => {
+        {admins.filter((a) => a.fullName.toLowerCase().includes(search.toLowerCase())).map((a) => {
           const online = a.online && a.lastSeen && now - a.lastSeen.toMillis() < 5 * 60000;
           return (
             <li key={a.id} className="flex flex-wrap items-center gap-2">

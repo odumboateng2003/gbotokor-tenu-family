@@ -7,7 +7,8 @@ import { useAuth } from "../context/AuthContext";
 import { branches } from "../data/foundation";
 import EditMember from "../components/EditMember";
 
-const button = "rounded border border-royal px-3 py-2 font-semibold";
+const button = "rounded-lg px-3 py-2 text-sm font-semibold";
+const input = "rounded-lg border border-royal bg-white p-3";
 
 export default function Members() {
   const { user, profile } = useAuth();
@@ -66,25 +67,27 @@ export default function Members() {
     <main className="space-y-4 p-4 lg:p-8">
       <h1 className="text-3xl font-bold">{archivedView ? "Archived Members" : "Family Members"}</h1>
       <div className="flex flex-wrap gap-3">
-        <input placeholder="Search by name" aria-label="Search by name" value={search} onChange={(e) => setSearch(e.target.value)} className="rounded border border-royal bg-white p-3" />
-        <select aria-label="Branch" value={branch} onChange={(e) => setBranch(e.target.value)} className="rounded border border-royal bg-white p-3">
+        <input type="search" placeholder="Search by name" aria-label="Search by name" value={search} onChange={(e) => setSearch(e.target.value)} className={`${input} min-w-0 flex-1`} />
+        <select aria-label="Branch" value={branch} onChange={(e) => setBranch(e.target.value)} className={input}>
           <option value="">All branches</option>
           <option value="0">Founders</option>
           {branches.map((name, i) => <option key={name} value={i + 1}>{name}</option>)}
         </select>
         {isSuper && (
-          <button onClick={() => setArchivedView(!archivedView)} className={button}>
+          <button onClick={() => setArchivedView(!archivedView)} className={`${button} border border-royal`}>
             {archivedView ? "Show active" : "Show archived"}
           </button>
         )}
       </div>
       <p role="status">{shown.length} found. {message}</p>
-      <ul className="space-y-2">
+      <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {shown.slice(0, 100).map((m) => (
-          <li key={m.id} className="rounded bg-white p-4 shadow-sm">
-            <p className="font-bold">{m.fullName}</p>
-            <p>Generation {m.generationLevel}, {branches[m.branchId - 1] ?? "Founders"}, {m.lifeStatus}</p>
-            {(m.phone || m.dateOfBirth) && <p>{m.phone} {m.dateOfBirth && `Born ${m.dateOfBirth}`}</p>}
+          <li key={m.id} className={`flex flex-col rounded-xl border-t-4 border-gold bg-white p-5 shadow-sm ${editing === m.id ? "col-span-full" : ""}`}>
+            <h2 className="text-xl font-bold">{m.fullName}</h2>
+            <p>Generation {m.generationLevel}</p>
+            <p>{branches[m.branchId - 1] ?? "Founders"}</p>
+            <p className="mt-2 w-fit rounded-full bg-cream px-3 py-1 text-sm">{m.lifeStatus}</p>
+            {(m.phone || m.dateOfBirth) && <p className="mt-2 text-sm">{m.phone} {m.dateOfBirth && `Born ${m.dateOfBirth}`}</p>}
             {editing === m.id ? (
               <EditMember
                 member={m}
@@ -95,15 +98,15 @@ export default function Members() {
                 }}
               />
             ) : (
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-auto flex flex-wrap gap-2 pt-4">
                 {!m.archived && (
                   <>
-                    <button onClick={() => setEditing(m.id)} className={button}>Edit</button>
-                    <Link to={`/dashboard/add-member?parent=${m.id}`} className={button}>Add Descendant</Link>
+                    <button onClick={() => setEditing(m.id)} className={`${button} bg-navy text-white`}>Edit</button>
+                    <Link to={`/dashboard/add-member?parent=${m.id}`} className={`${button} bg-gold text-navy`}>Add Descendant</Link>
                   </>
                 )}
                 {isSuper && (
-                  <button onClick={() => setArchived(m, !m.archived)} className={button}>
+                  <button onClick={() => setArchived(m, !m.archived)} className={`${button} border border-red-700 text-red-700`}>
                     {m.archived ? "Restore" : "Archive"}
                   </button>
                 )}
