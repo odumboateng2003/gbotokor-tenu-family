@@ -17,7 +17,7 @@ const [search, setSearch] = useState("");
     <main className="max-w-3xl space-y-3 p-4 lg:p-8">
       <h1 className="text-3xl font-bold">Help and Guide</h1>
       <input type="search" aria-label="Search help" placeholder="Search help" value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-lg border border-royal bg-white p-3" />
-      {topics.map(([title, text]) => (
+      {topics.filter((t) => t.join(" ").toLowerCase().includes(search.toLowerCase())).map(([title, text]) => (
         <details key={title} className="rounded bg-white p-4 shadow-sm">
           <summary className="cursor-pointer font-bold">{title}</summary>
           <p className="mt-2">{text}</p>
