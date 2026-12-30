@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { FirebaseError } from "firebase/app";
-import { sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "../lib/firebase";
 import { useAuth } from "../context/AuthContext";
 import PasswordInput from "../components/PasswordInput";
 import Logo from "../components/Logo";
+import { sendReset } from "../lib/reset";
 
 const input = "mt-1 w-full rounded-lg border border-royal bg-white p-3";
 
@@ -75,7 +76,7 @@ export default function Login() {
             disabled={busy}
             onClick={() =>
               email
-                ? run(() => sendPasswordResetEmail(auth, email), "If that account exists, a reset link has been sent.")
+                ? run(() => sendReset(email), "If that account exists, a reset link has been sent.")
                 : setMessage("Type your email first.")
             }
             className="rounded-lg bg-gold p-3 font-semibold text-navy disabled:opacity-60"

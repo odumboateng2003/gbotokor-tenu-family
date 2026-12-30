@@ -1,18 +1,21 @@
 import { useState } from "react";
 
 const topics = [
-  ["Logging in", "Open Admin Login and enter your email and password. Use Forgot password to get a reset link. You are logged out after 10 idle minutes."],
-  ["Adding a person", "Open Add Family Member, type the name, choose the parent and branch, then Save. Search Family Members first so nobody is added twice."],
-  ["Adding a child", "In Family Members, click Add Descendant under the parent. The child is placed one generation below."],
-  ["Correcting details", "Click Edit under the person, change the details and save."],
-  ["Removing a mistake", "Only the Super Admin can archive or restore a record. Tell them which record is wrong."],
-  ["Privacy", "Ask permission before recording a phone number or date of birth. Ask a parent for a child. Do not share your password."],
-  ["Finishing", "Click Log out, especially on a shared computer or phone."],
+  ["Logging in", "1. Click Admin Login. 2. Type your email and password; the eye shows the password. 3. Click Log in. You are logged out after 10 idle minutes."],
+  ["Forgot or new password", "Type your email on the login page and click Forgot password. Open the email (check spam), set a new password, then return and log in."],
+  ["Finding a person", "Click Family Members. Type part of the name in the search box, or choose a branch."],
+  ["Adding a person", "1. Search first so nobody is added twice. 2. Click Add Family Member. 3. Type the full name. 4. Choose the parent. 5. Check the branch. 6. Click Save member."],
+  ["Adding a child", "Find the parent in Family Members and click Add Descendant. The parent is filled in for you."],
+  ["Correcting details", "Click Edit on the person's card, change the details, then click Save changes."],
+  ["Life status", "Choose Living or Deceased only if you know. Otherwise leave Unknown."],
+  ["Using the family tree", "Click Family Tree. Drag to move and pinch or scroll to zoom. Tap a person to open or close their children. Use search to find someone."],
+  ["Removing a mistake", "You cannot delete records. Tell the Super Admin which person is wrong."],
+  ["Privacy", "Ask before recording a phone number or date of birth, and ask a parent for a child. Never share your password."],
+  ["If something fails", "Check your internet, refresh the page and try again. If it still fails, send the Super Admin a screenshot."],
 ];
 
-
 export default function Help() {
-const [search, setSearch] = useState("");
+  const [search, setSearch] = useState("");
   return (
     <main className="max-w-3xl space-y-3 p-4 lg:p-8">
       <h1 className="text-3xl font-bold">Help and Guide</h1>

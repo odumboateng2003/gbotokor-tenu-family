@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { FirebaseError, deleteApp, initializeApp } from "firebase/app";
-import { createUserWithEmailAndPassword, deleteUser, inMemoryPersistence, initializeAuth, sendPasswordResetEmail } from "firebase/auth";
+import { createUserWithEmailAndPassword, deleteUser, inMemoryPersistence, initializeAuth } from "firebase/auth";
 import { collection, doc, serverTimestamp, writeBatch } from "firebase/firestore";
 import { auth, db } from "../lib/firebase";
 import { useAuth } from "../context/AuthContext";
+import { sendReset } from "../lib/reset";
+
 
 const input = "rounded-lg border border-royal bg-white p-3";
 
@@ -38,7 +40,7 @@ export default function AddAdmin() {
         await deleteUser(created.user);
         throw error;
       }
-      await sendPasswordResetEmail(auth, created.user.email!);
+      await sendReset(created.user.email!);
       setMessage("Admin added. Ask them to check their email, including spam.");
       setFullName("");
       setEmail("");

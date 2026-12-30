@@ -7,6 +7,11 @@ export default function Activity() {
   const { profile } = useAuth();
   const { logs, markSeen } = useOutletContext<{ logs: DocumentData[]; markSeen: () => void }>();
   const [search, setSearch] = useState("");
+  const [hidden, setHidden] = useState<string[]>(() => JSON.parse(localStorage.getItem("hiddenLogs") || "[]"));
+const hide = (ids: string[]) => {
+  localStorage.setItem("hiddenLogs", JSON.stringify(ids));
+  setHidden(ids);
+};
 
   useEffect(() => {
     markSeen();
@@ -15,7 +20,7 @@ export default function Activity() {
   if (profile?.role !== "superAdmin") return <p className="p-8">Only the Super Admin can see this page.</p>;
 
   const text = (l: DocumentData) => `${l.userName}: ${l.action}${l.action === "Admin login" ? "" : `, ${l.name}`}`;
-  const shown = logs.filter((l) => text(l).toLowerCase().includes(search.toLowerCase()));
+  const shown = logs.filter((l) => !hidden.includes(l.id) && text(l).toLowerCase().includes(search.toLowerCase()));
 
   return (
     <main className="max-w-3xl space-y-3 p-4 lg:p-8">
