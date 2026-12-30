@@ -17,6 +17,28 @@ export default function Members() {
   const [search, setSearch] = useState("");
   const [branch, setBranch] = useState("");
   const [archivedView, setArchivedView] = useState(false);
+  async function remove(m: DocumentData) {
+  if (rows!.some((x) => x.parentId === m.id)) return setMessage("This person has children and cannot be deleted.");
+  if (window.prompt(`Type DELETE to permanently remove ${m.fullName}`) !== "DELETE") return;
+  const batch = writeBatch(db);
+  batch.delete(doc(db, "familyMembers", m.id));
+  batch.delete(doc(db, "memberPrivate", m.id));
+  batch.set(doc(collection(db, "activityLogs")), {
+    userId: user!.uid,
+    userName: profile!.fullName,
+    action: "Member deleted",
+    entityId: m.id,
+    name: m.fullName,
+    timestamp: serverTimestamp(),
+  });
+  try {
+    await batch.commit();
+    setMessage("Deleted.");
+    setVersion(version + 1);
+  } catch {
+    setMessage("Not deleted. Check the rules.");
+  }
+}
   const [editing, setEditing] = useState("");
   const [version, setVersion] = useState(0);
   const isSuper = profile?.role === "superAdmin";
@@ -78,6 +100,9 @@ export default function Members() {
             {archivedView ? "Show active" : "Show archived"}
           </button>
         )}
+        {isSuper && m.archived && (
+  <button onClick={() => remove(m)} className={`${button} bg-red-700 text-white`}>Delete</button>
+)}
       </div>
       <p role="status">{shown.length} found. {message}</p>
       <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">

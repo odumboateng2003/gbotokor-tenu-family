@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { signOut } from "firebase/auth";
-import { doc, serverTimestamp, Timestamp, updateDoc } from "firebase/firestore/setDoc";
+import { doc, serverTimestamp, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { auth, db } from "./firebase";
 import { useAuth } from "../context/AuthContext";
 

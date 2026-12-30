@@ -9,6 +9,7 @@ export type Profile = {
   fullName: string;
   role: "superAdmin" | "admin" | "viewer";
   status: "active" | "inactive";
+  owner?: boolean;
 };
 
 type AuthState = { user: User | null; profile: Profile | null; loading: boolean };
@@ -29,7 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setState({ user, profile: null, loading: true });
       stopProfile = onSnapshot(
         doc(db, "users", user.uid),
-        (snap) => setState({ user, profile: (snap.data() as Profile) ?? null, loading: false }),
+        (snap) => {
+  const data = snap.data();
+  const suspended = data?.suspendedUntil && data.suspendedUntil.toMillis() > Date.now();
+  setState({ user, profile: data ? ({ ...data, status: suspended ? "inactive" : data.status } as Profile) : null, loading: false });
+},
         () => setState({ user, profile: null, loading: false })
       );
     });
